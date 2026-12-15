@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rerank | Glimmerdex</title>
+<meta name="description" content="Rerank any list of candidate texts against a query.">
+<meta property="og:title" content="Rerank | Glimmerdex">
+<meta property="og:description" content="Rerank any list of candidate texts against a query.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#db2777;--primary-dark:#9d174d;--accent:#fde047;--ink:#18181b;--hero-from:#1e0b2e;--hero-to:#9d174d;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/rerank.html">New: Rerank v3 is 40% faster with multilingual support <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Glimmerdex home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Start building free</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Glimmerdex API reference</a></p><h1>Rerank</h1><p class="lead-dark">Rerank any list of candidate texts against a query.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="indexes.html">Indexes</a><a href="documents.html">Documents</a><a href="query.html">Query</a><a href="rerank.html" class="active">Rerank</a><a href="rate-limits.html">Rate limits</a><a href="sdks.html">SDKs</a><a href="accounts-and-billing.html">Accounts and billing</a><a class="docs-md" href="glimmerdex-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Use the standalone endpoint to rerank results from another search engine. Each call counts as one rerank call per 100 documents (rounded up).</p>
+<div class="endpoint" id="post-rerank">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/rerank</code></div>
+<h4>Rerank documents</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>query</td><td>string</td><td>yes</td><td>The query</td></tr><tr><td>documents</td><td>array</td><td>yes</td><td>Up to 1,000 strings, or objects with <code>id</code> and <code>text</code></td></tr><tr><td>model</td><td>string</td><td>no</td><td><code>gdx-rerank-3</code> (default) or <code>gdx-rerank-3-lite</code></td></tr><tr><td>top_n</td><td>integer</td><td>no</td><td>Results to return; default all</td></tr><tr><td>return_documents</td><td>boolean</td><td>no</td><td>Include the text in results; default <code>false</code></td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;query&quot;: &quot;warranty for refurbished laptops&quot;,
+  &quot;model&quot;: &quot;gdx-rerank-3&quot;,
+  &quot;top_n&quot;: 2,
+  &quot;documents&quot;: [
+    {
+      &quot;id&quot;: &quot;p-118&quot;,
+      &quot;text&quot;: &quot;All refurbished laptops include a 12-month warranty.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;p-204&quot;,
+      &quot;text&quot;: &quot;New laptops ship with a 24-month warranty.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;p-311&quot;,
+      &quot;text&quot;: &quot;Refurbished phones are covered for 6 months.&quot;
+    }
+  ]
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;results&quot;: [
+    {
+      &quot;id&quot;: &quot;p-118&quot;,
+      &quot;index&quot;: 0,
+      &quot;relevance_score&quot;: 0.971
+    },
+    {
+      &quot;id&quot;: &quot;p-204&quot;,
+      &quot;index&quot;: 1,
+      &quot;relevance_score&quot;: 0.334
+    }
+  ],
+  &quot;model&quot;: &quot;gdx-rerank-3&quot;,
+  &quot;took_ms&quot;: 37
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>400</td><td>too_many_documents</td><td>More than 1,000 documents</td></tr><tr><td>400</td><td>document_too_long</td><td>A document is longer than 4,096 tokens</td></tr></tbody></table></div>
+</div><nav class="docs-pager"><a href="query.html">← Query</a><a href="rate-limits.html">Rate limits →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a><p>The search and retrieval API behind thousands of AI assistants, help centres and product catalogs.</p>
+<p class="small">Glimmerdex, Inc.<br>350 Brannan Street, Suite 500, San Francisco, CA 94107, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/semantic-search.html">Glimmerdex Semantic Search</a></li><li><a href="../products/hybrid-search.html">Glimmerdex Hybrid Search</a></li><li><a href="../products/rerank.html">Glimmerdex Rerank</a></li><li><a href="../products/vector-index.html">Glimmerdex Vector Index</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Glimmerdex, Inc.. All rights reserved.</span><span>glimmerdex.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

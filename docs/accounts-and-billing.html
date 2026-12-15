@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts and billing | Glimmerdex</title>
+<meta name="description" content="Accounts, projects, usage and invoices are managed in the console only. There is no billing or usage API.">
+<meta property="og:title" content="Accounts and billing | Glimmerdex">
+<meta property="og:description" content="Accounts, projects, usage and invoices are managed in the console only. There is no billing or usage API.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#db2777;--primary-dark:#9d174d;--accent:#fde047;--ink:#18181b;--hero-from:#1e0b2e;--hero-to:#9d174d;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/rerank.html">New: Rerank v3 is 40% faster with multilingual support <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Glimmerdex home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Start building free</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Glimmerdex API reference</a></p><h1>Accounts and billing</h1><p class="lead-dark">Accounts, projects, usage and invoices are managed in the console only. There is no billing or usage API.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="indexes.html">Indexes</a><a href="documents.html">Documents</a><a href="query.html">Query</a><a href="rerank.html">Rerank</a><a href="rate-limits.html">Rate limits</a><a href="sdks.html">SDKs</a><a href="accounts-and-billing.html" class="active">Accounts and billing</a><a class="docs-md" href="glimmerdex-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>The Glimmerdex API covers search and retrieval only. Everything about accounts and money is handled in the console at <code>https://console.glimmerdex.example</code> by the account owner and the members they invite. <strong>The console is the only place to manage billing.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Where</th><th>API</th></tr></thead><tbody><tr><td>Sign up and create an account</td><td>Console sign-up page, by the organisation that will use the service</td><td>None</td></tr><tr><td>Create projects, invite members</td><td>Console</td><td>None</td></tr><tr><td>Create, rotate and revoke API keys</td><td>Console, Project settings</td><td>None</td></tr><tr><td>Choose or change plan, add a card</td><td>Console, Billing</td><td>None</td></tr><tr><td>See usage</td><td>Console, Usage: daily charts of queries, rerank calls and index storage per project for your own account</td><td>None</td></tr><tr><td>Set a spending limit</td><td>Console, Billing</td><td>None</td></tr><tr><td>Download invoices</td><td>Console, Billing: PDF invoices</td><td>None</td></tr></tbody></table></div>
+<h3>How you are billed</h3>
+<ul><li>Usage is billed monthly on actual usage: search queries per 1,000, rerank calls per 1,000 and index storage per GB-month, with the first 10,000 search queries each month free.</li><li>On the first day of each month the card of the account owner is charged for the previous month, and a PDF invoice is emailed to the account owner and the billing contacts.</li><li>Each account has one card and receives one invoice covering all its projects. Invoices cannot be split per project or addressed to a third party.</li></ul>
+<h3>What is not available</h3>
+<ul><li>There is no billing or usage API: no endpoints for accounts, orders, subscriptions, plans, invoices, usage or charges.</li><li>There is no usage export and no billing file. Usage is shown only as charts in the console for the account&#x27;s own projects.</li><li>There is no multi-account or parent-child account structure: one organisation, one account.</li><li>There is no reseller program and no partner pricing. Glimmerdex is sold directly; customers sign up online and are invoiced by Glimmerdex.</li></ul>
+<div class="callout">If you are interested in reselling Glimmerdex, contact partners@glimmerdex.example. We do not currently have a reseller program.</div><nav class="docs-pager"><a href="sdks.html">← SDKs</a><span></span></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a><p>The search and retrieval API behind thousands of AI assistants, help centres and product catalogs.</p>
+<p class="small">Glimmerdex, Inc.<br>350 Brannan Street, Suite 500, San Francisco, CA 94107, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/semantic-search.html">Glimmerdex Semantic Search</a></li><li><a href="../products/hybrid-search.html">Glimmerdex Hybrid Search</a></li><li><a href="../products/rerank.html">Glimmerdex Rerank</a></li><li><a href="../products/vector-index.html">Glimmerdex Vector Index</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Glimmerdex, Inc.. All rights reserved.</span><span>glimmerdex.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query | Glimmerdex</title>
+<meta name="description" content="Semantic, hybrid and keyword search with filters and built-in rerank.">
+<meta property="og:title" content="Query | Glimmerdex">
+<meta property="og:description" content="Semantic, hybrid and keyword search with filters and built-in rerank.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#db2777;--primary-dark:#9d174d;--accent:#fde047;--ink:#18181b;--hero-from:#1e0b2e;--hero-to:#9d174d;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/rerank.html">New: Rerank v3 is 40% faster with multilingual support <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Glimmerdex home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Start building free</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Glimmerdex API reference</a></p><h1>Query</h1><p class="lead-dark">Semantic, hybrid and keyword search with filters and built-in rerank.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="indexes.html">Indexes</a><a href="documents.html">Documents</a><a href="query.html" class="active">Query</a><a href="rerank.html">Rerank</a><a href="rate-limits.html">Rate limits</a><a href="sdks.html">SDKs</a><a href="accounts-and-billing.html">Accounts and billing</a><a class="docs-md" href="glimmerdex-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>One endpoint runs every search mode. Each call counts as one search query; with <code>rerank</code> it also counts as one rerank call.</p>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Ranks by</th></tr></thead><tbody><tr><td><code>semantic</code></td><td>Vector similarity to the query embedding or <code>vector</code></td></tr><tr><td><code>hybrid</code></td><td>Fusion of vector similarity and BM25 keyword score, weighted by <code>alpha</code></td></tr><tr><td><code>keyword</code></td><td>BM25 keyword score only</td></tr></tbody></table></div>
+<div class="endpoint" id="post-indexes-name-query">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/indexes/{name}/query</code></div>
+<h4>Query an index</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>query</td><td>string</td><td>conditional</td><td>Query text; required unless <code>vector</code> is given</td></tr><tr><td>vector</td><td>array</td><td>conditional</td><td>Query vector, for indexes without managed embeddings</td></tr><tr><td>mode</td><td>string</td><td>no</td><td><code>semantic</code> (default), <code>hybrid</code> or <code>keyword</code></td></tr><tr><td>alpha</td><td>number</td><td>no</td><td>Hybrid weight from 0 (keyword) to 1 (semantic); default 0.6</td></tr><tr><td>top_k</td><td>integer</td><td>no</td><td>Results to return, 1 to 1,000; default 10</td></tr><tr><td>filter</td><td>object</td><td>no</td><td>Metadata filter with <code>$eq</code>, <code>$ne</code>, <code>$in</code>, <code>$nin</code>, <code>$gt</code>, <code>$gte</code>, <code>$lt</code>, <code>$lte</code>, <code>$and</code>, <code>$or</code></td></tr><tr><td>namespace</td><td>string</td><td>no</td><td>Namespace; default <code>default</code></td></tr><tr><td>rerank</td><td>object</td><td>no</td><td><code>model</code> (<code>gdx-rerank-3</code>) and <code>top_n</code>: rerank the results before returning them</td></tr><tr><td>include_metadata</td><td>boolean</td><td>no</td><td>Default <code>true</code></td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;query&quot;: &quot;How do I reset my password?&quot;,
+  &quot;mode&quot;: &quot;hybrid&quot;,
+  &quot;alpha&quot;: 0.6,
+  &quot;top_k&quot;: 50,
+  &quot;filter&quot;: {
+    &quot;$and&quot;: [
+      {
+        &quot;product&quot;: {
+          &quot;$eq&quot;: &quot;app&quot;
+        }
+      },
+      {
+        &quot;language&quot;: {
+          &quot;$in&quot;: [
+            &quot;en&quot;,
+            &quot;de&quot;
+          ]
+        }
+      }
+    ]
+  },
+  &quot;rerank&quot;: {
+    &quot;model&quot;: &quot;gdx-rerank-3&quot;,
+    &quot;top_n&quot;: 3
+  }
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;results&quot;: [
+    {
+      &quot;id&quot;: &quot;kb-1042#3&quot;,
+      &quot;score&quot;: 0.942,
+      &quot;text&quot;: &quot;To reset your password, open Settings, choose Security and select Reset password.&quot;,
+      &quot;metadata&quot;: {
+        &quot;product&quot;: &quot;app&quot;,
+        &quot;language&quot;: &quot;en&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;kb-1042#4&quot;,
+      &quot;score&quot;: 0.611,
+      &quot;text&quot;: &quot;If you no longer have access to your email, contact your workspace administrator.&quot;,
+      &quot;metadata&quot;: {
+        &quot;product&quot;: &quot;app&quot;,
+        &quot;language&quot;: &quot;en&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;kb-0877#1&quot;,
+      &quot;score&quot;: 0.203,
+      &quot;text&quot;: &quot;Passwords must be at least 12 characters long.&quot;,
+      &quot;metadata&quot;: {
+        &quot;product&quot;: &quot;app&quot;,
+        &quot;language&quot;: &quot;en&quot;
+      }
+    }
+  ],
+  &quot;namespace&quot;: &quot;default&quot;,
+  &quot;took_ms&quot;: 48
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>400</td><td>invalid_filter</td><td>The filter references an unindexed field or uses an unknown operator</td></tr><tr><td>400</td><td>hybrid_not_enabled</td><td>The index was created with <code>hybrid: false</code></td></tr></tbody></table></div>
+</div><nav class="docs-pager"><a href="documents.html">← Documents</a><a href="rerank.html">Rerank →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a><p>The search and retrieval API behind thousands of AI assistants, help centres and product catalogs.</p>
+<p class="small">Glimmerdex, Inc.<br>350 Brannan Street, Suite 500, San Francisco, CA 94107, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/semantic-search.html">Glimmerdex Semantic Search</a></li><li><a href="../products/hybrid-search.html">Glimmerdex Hybrid Search</a></li><li><a href="../products/rerank.html">Glimmerdex Rerank</a></li><li><a href="../products/vector-index.html">Glimmerdex Vector Index</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Glimmerdex, Inc.. All rights reserved.</span><span>glimmerdex.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

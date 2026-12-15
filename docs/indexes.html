@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indexes | Glimmerdex</title>
+<meta name="description" content="Create, list, describe and delete serverless indexes.">
+<meta property="og:title" content="Indexes | Glimmerdex">
+<meta property="og:description" content="Create, list, describe and delete serverless indexes.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#db2777;--primary-dark:#9d174d;--accent:#fde047;--ink:#18181b;--hero-from:#1e0b2e;--hero-to:#9d174d;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/rerank.html">New: Rerank v3 is 40% faster with multilingual support <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Glimmerdex home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Start building free</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Glimmerdex API reference</a></p><h1>Indexes</h1><p class="lead-dark">Create, list, describe and delete serverless indexes.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="indexes.html" class="active">Indexes</a><a href="documents.html">Documents</a><a href="query.html">Query</a><a href="rerank.html">Rerank</a><a href="rate-limits.html">Rate limits</a><a href="sdks.html">SDKs</a><a href="accounts-and-billing.html">Accounts and billing</a><a class="docs-md" href="glimmerdex-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>An index holds documents with their vectors, text and metadata. Indexes are serverless: you choose the dimension and metric, and Glimmerdex manages capacity. With <code>embedding.model</code> set, Glimmerdex embeds text for you; otherwise you send vectors.</p>
+<div class="endpoint" id="post-indexes">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/indexes</code></div>
+<h4>Create an index</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>name</td><td>string</td><td>yes</td><td>Index name, unique in the project</td></tr><tr><td>dimension</td><td>integer</td><td>conditional</td><td>Vector dimension, 2 to 4,096; required without <code>embedding</code></td></tr><tr><td>metric</td><td>string</td><td>no</td><td><code>cosine</code> (default), <code>dotproduct</code> or <code>euclidean</code></td></tr><tr><td>embedding</td><td>object</td><td>no</td><td><code>model</code>: <code>gdx-embed-2</code> to embed text automatically; <code>field</code>: the text field to embed</td></tr><tr><td>hybrid</td><td>boolean</td><td>no</td><td>Build a keyword index for hybrid and keyword queries; default <code>true</code></td></tr><tr><td>metadata_schema</td><td>object</td><td>no</td><td>Field names and types to index for filtering</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;name&quot;: &quot;help-center&quot;,
+  &quot;metric&quot;: &quot;cosine&quot;,
+  &quot;embedding&quot;: {
+    &quot;model&quot;: &quot;gdx-embed-2&quot;,
+    &quot;field&quot;: &quot;text&quot;
+  },
+  &quot;hybrid&quot;: true,
+  &quot;metadata_schema&quot;: {
+    &quot;product&quot;: &quot;string&quot;,
+    &quot;language&quot;: &quot;string&quot;,
+    &quot;updated_at&quot;: &quot;datetime&quot;
+  }
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;name&quot;: &quot;help-center&quot;,
+  &quot;dimension&quot;: 1024,
+  &quot;metric&quot;: &quot;cosine&quot;,
+  &quot;embedding&quot;: {
+    &quot;model&quot;: &quot;gdx-embed-2&quot;,
+    &quot;field&quot;: &quot;text&quot;
+  },
+  &quot;hybrid&quot;: true,
+  &quot;status&quot;: &quot;initializing&quot;,
+  &quot;host&quot;: &quot;help-center-prj5c1e9a.svc.glimmerdex.example&quot;,
+  &quot;created_at&quot;: &quot;2026-10-14T08:21:40Z&quot;
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>409</td><td>index_exists</td><td>An index with this name exists in the project</td></tr><tr><td>403</td><td>index_limit_reached</td><td>The plan&#x27;s index limit is reached</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="get-indexes">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/indexes</code></div>
+<h4>List indexes</h4>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;name&quot;: &quot;help-center&quot;,
+      &quot;status&quot;: &quot;ready&quot;,
+      &quot;dimension&quot;: 1024,
+      &quot;metric&quot;: &quot;cosine&quot;,
+      &quot;hybrid&quot;: true
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="get-indexes-name">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/indexes/{name}</code></div>
+<h4>Describe an index</h4>
+<p>Returns the configuration and statistics of the index. <code>status</code> is <code>initializing</code>, <code>ready</code>, <code>restoring</code> or <code>deleting</code>.</p>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;name&quot;: &quot;help-center&quot;,
+  &quot;status&quot;: &quot;ready&quot;,
+  &quot;dimension&quot;: 1024,
+  &quot;metric&quot;: &quot;cosine&quot;,
+  &quot;hybrid&quot;: true,
+  &quot;stats&quot;: {
+    &quot;document_count&quot;: 184220,
+    &quot;vector_count&quot;: 184220,
+    &quot;namespaces&quot;: {
+      &quot;default&quot;: 151004,
+      &quot;archive&quot;: 33216
+    },
+    &quot;index_size_gb&quot;: 0.83
+  }
+}</code></pre>
+</div>
+<div class="endpoint" id="delete-indexes-name">
+<div class="endpoint-head"><span class="method method-delete">DELETE</span><code class="path">/indexes/{name}</code></div>
+<h4>Delete an index</h4>
+<p>Deletes the index and its documents. Deleted indexes can be restored from the console for 7 days.</p>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;name&quot;: &quot;help-center&quot;,
+  &quot;status&quot;: &quot;deleting&quot;
+}</code></pre>
+</div><nav class="docs-pager"><a href="authentication.html">← Authentication</a><a href="documents.html">Documents →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a><p>The search and retrieval API behind thousands of AI assistants, help centres and product catalogs.</p>
+<p class="small">Glimmerdex, Inc.<br>350 Brannan Street, Suite 500, San Francisco, CA 94107, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/semantic-search.html">Glimmerdex Semantic Search</a></li><li><a href="../products/hybrid-search.html">Glimmerdex Hybrid Search</a></li><li><a href="../products/rerank.html">Glimmerdex Rerank</a></li><li><a href="../products/vector-index.html">Glimmerdex Vector Index</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Glimmerdex, Inc.. All rights reserved.</span><span>glimmerdex.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

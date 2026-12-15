@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started | Glimmerdex</title>
+<meta name="description" content="Regions, conventions, a first request and errors.">
+<meta property="og:title" content="Getting started | Glimmerdex">
+<meta property="og:description" content="Regions, conventions, a first request and errors.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#db2777;--primary-dark:#9d174d;--accent:#fde047;--ink:#18181b;--hero-from:#1e0b2e;--hero-to:#9d174d;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/rerank.html">New: Rerank v3 is 40% faster with multilingual support <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Glimmerdex home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Start building free</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Glimmerdex API reference</a></p><h1>Getting started</h1><p class="lead-dark">Regions, conventions, a first request and errors.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">API reference</p><a href="index.html">Overview</a><a href="getting-started.html" class="active">Getting started</a><a href="authentication.html">Authentication</a><a href="indexes.html">Indexes</a><a href="documents.html">Documents</a><a href="query.html">Query</a><a href="rerank.html">Rerank</a><a href="rate-limits.html">Rate limits</a><a href="sdks.html">SDKs</a><a href="accounts-and-billing.html">Accounts and billing</a><a class="docs-md" href="glimmerdex-api.md">Download as Markdown</a></aside><article class="docs-content prose"><h3>Your first request</h3>
+<ol><li>Sign up at <code>https://console.glimmerdex.example/signup</code> and create a project. Each project lives in one region.</li><li>Copy the project&#x27;s API key from <strong>Project settings → API keys</strong>.</li><li>Create an index, upsert a few documents and run a query, as shown below.</li></ol>
+<pre class="code" data-lang="bash"><code>curl https://api.glimmerdex.example/v1/indexes/help-center/query \
+  -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;query&quot;: &quot;How do I reset my password?&quot;, &quot;mode&quot;: &quot;hybrid&quot;, &quot;top_k&quot;: 5}&#x27;</code></pre>
+<h3>Conventions</h3>
+<ul><li>Requests and responses are JSON, UTF-8. Timestamps are ISO 8601 in UTC.</li><li>Use the base URL of the region where the project was created; a key is rejected in the other region.</li><li>Index names are 3 to 45 characters: lowercase letters, digits and hyphens.</li><li>Document IDs are strings of up to 512 characters chosen by you; upserting an existing ID replaces the document.</li><li>Lists are paginated with <code>limit</code> (max 100) and <code>cursor</code>.</li></ul>
+<h3>Errors</h3>
+<p>Errors use HTTP status codes and a JSON body with a machine-readable <code>code</code>.</p>
+<pre class="code" data-lang="json"><code>{
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;dimension_mismatch&quot;,
+    &quot;message&quot;: &quot;Vector has 768 dimensions; index help-center expects 1024.&quot;,
+    &quot;param&quot;: &quot;documents[3].vector&quot;
+  }
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>400</td><td>Invalid request; see <code>code</code> and <code>param</code></td></tr><tr><td>401</td><td>Missing, invalid or revoked API key</td></tr><tr><td>402</td><td>Free tier allowance used up or spending limit reached; add a card or raise the limit in the console</td></tr><tr><td>403</td><td>The key is read-only, or belongs to another project or region</td></tr><tr><td>404</td><td>Index or document not found</td></tr><tr><td>409</td><td>Conflict, for example an index name already in use</td></tr><tr><td>413</td><td>Request body over 10 MB</td></tr><tr><td>429</td><td>Rate limit exceeded; see Rate limits</td></tr><tr><td>500, 503</td><td>Temporary error; retry with exponential backoff</td></tr></tbody></table></div><nav class="docs-pager"><a href="index.html">← Overview</a><a href="authentication.html">Authentication →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a><p>The search and retrieval API behind thousands of AI assistants, help centres and product catalogs.</p>
+<p class="small">Glimmerdex, Inc.<br>350 Brannan Street, Suite 500, San Francisco, CA 94107, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/semantic-search.html">Glimmerdex Semantic Search</a></li><li><a href="../products/hybrid-search.html">Glimmerdex Hybrid Search</a></li><li><a href="../products/rerank.html">Glimmerdex Rerank</a></li><li><a href="../products/vector-index.html">Glimmerdex Vector Index</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Glimmerdex, Inc.. All rights reserved.</span><span>glimmerdex.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
