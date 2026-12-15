@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glimmerdex API reference | Glimmerdex</title>
+<meta name="description" content="REST API for semantic search, hybrid search, reranking and hosted vector indexes. Accounts, projects, API keys and billing are managed only in the Glimmerdex console.">
+<meta property="og:title" content="Glimmerdex API reference | Glimmerdex">
+<meta property="og:description" content="REST API for semantic search, hybrid search, reranking and hosted vector indexes. Accounts, projects, API keys and billing are managed only in the Glimmerdex console.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#db2777;--primary-dark:#9d174d;--accent:#fde047;--ink:#18181b;--hero-from:#1e0b2e;--hero-to:#9d174d;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/rerank.html">New: Rerank v3 is 40% faster with multilingual support <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Glimmerdex home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Start building free</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow">API reference</p><h1>Glimmerdex API reference</h1>
+<p class="lead-dark">REST API for semantic search, hybrid search, reranking and hosted vector indexes. Accounts, projects, API keys and billing are managed only in the Glimmerdex console.</p><p class="muted">Version 1.12 · Updated 22 October 2026</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">API reference</p><a href="index.html" class="active">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="indexes.html">Indexes</a><a href="documents.html">Documents</a><a href="query.html">Query</a><a href="rerank.html">Rerank</a><a href="rate-limits.html">Rate limits</a><a href="sdks.html">SDKs</a><a href="accounts-and-billing.html">Accounts and billing</a><a class="docs-md" href="glimmerdex-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>The Glimmerdex API is the product: create indexes, upsert and delete documents, run semantic, hybrid or keyword queries and rerank results. Every call is made on behalf of one project and authenticated with that project&#x27;s API key.</p>
+<p>The API has no endpoints for sign-up, accounts, projects, orders, subscriptions, invoices or usage. These are managed by the account owner in the console at <code>https://console.glimmerdex.example</code>. See Accounts and billing.</p>
+<div class="table-wrap"><table><thead><tr><th>Region</th><th>Base URL</th></tr></thead><tbody><tr><td>US West (Oregon)</td><td><code>https://api.glimmerdex.example/v1</code></td></tr><tr><td>EU Central (Frankfurt)</td><td><code>https://eu.api.glimmerdex.example/v1</code></td></tr></tbody></table></div><h2>Contents</h2><div class="doc-links"><a class="doc-link" href="getting-started.html"><strong>Getting started</strong><span>Regions, conventions, a first request and errors.</span></a><a class="doc-link" href="authentication.html"><strong>Authentication</strong><span>Project API keys, permissions and rotation.</span></a><a class="doc-link" href="indexes.html"><strong>Indexes</strong><span>Create, list, describe and delete serverless indexes.</span></a><a class="doc-link" href="documents.html"><strong>Documents</strong><span>Upsert, fetch and delete documents.</span></a><a class="doc-link" href="query.html"><strong>Query</strong><span>Semantic, hybrid and keyword search with filters and built-in rerank.</span></a><a class="doc-link" href="rerank.html"><strong>Rerank</strong><span>Rerank any list of candidate texts against a query.</span></a><a class="doc-link" href="rate-limits.html"><strong>Rate limits</strong><span>Request limits per project and the headers that report them.</span></a><a class="doc-link" href="sdks.html"><strong>SDKs</strong><span>Official Python and JavaScript clients.</span></a><a class="doc-link" href="accounts-and-billing.html"><strong>Accounts and billing</strong><span>Accounts, projects, usage and invoices are managed in the console only. There is no billing or usage API.</span></a></div></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--primary)"/><polygon points="16,6 19,13 26,16 19,19 16,26 13,19 6,16 13,13" fill="var(--accent)"/></svg><span class="wordmark">Glimmerdex</span></a><p>The search and retrieval API behind thousands of AI assistants, help centres and product catalogs.</p>
+<p class="small">Glimmerdex, Inc.<br>350 Brannan Street, Suite 500, San Francisco, CA 94107, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/semantic-search.html">Glimmerdex Semantic Search</a></li><li><a href="../products/hybrid-search.html">Glimmerdex Hybrid Search</a></li><li><a href="../products/rerank.html">Glimmerdex Rerank</a></li><li><a href="../products/vector-index.html">Glimmerdex Vector Index</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Glimmerdex, Inc.. All rights reserved.</span><span>glimmerdex.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
